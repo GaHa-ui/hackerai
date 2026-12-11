@@ -3,6 +3,7 @@ import {
   INFERENCE_CYBER_MODEL_KEY,
   INFERENCE_CYBER_MODEL_ID,
 } from "./inference";
+import { kaminet, KAMINET_MODEL_KEY, KAMINET_MODEL_ID } from "./kaminet";
 import {
   DEEPSEEK_1017_MODEL_KEY,
   DEEPSEEK_1017_SLUG,
@@ -1567,8 +1568,10 @@ const buildProviderMap = (
 };
 
 const baseProviders: ReturnType<typeof buildProviderMap> &
-  Record<typeof INFERENCE_CYBER_MODEL_KEY, ReturnType<typeof inference>> = {
+  Record<typeof INFERENCE_CYBER_MODEL_KEY, ReturnType<typeof inference>> &
+  Record<typeof KAMINET_MODEL_KEY, ReturnType<typeof kaminet>> = {
   [INFERENCE_CYBER_MODEL_KEY]: inference(INFERENCE_CYBER_MODEL_ID),
+  [KAMINET_MODEL_KEY]: kaminet(KAMINET_MODEL_ID),
   ...buildProviderMap(openrouter),
   [GROK_4_6_BEDROCK_MODEL_KEY]: withOpenRouterStreamErrorContext(
     openrouterUs(GROK_4_6_SLUG),
@@ -1601,6 +1604,7 @@ export const modelCutoffDates: Partial<Record<ModelName, string>> &
 export const modelDisplayNames: Record<ModelName, string> &
   Record<string, string> = {
   [INFERENCE_CYBER_MODEL_KEY]: "Inference DeepSeek V4.1 Flash 1017 Cyber",
+  [KAMINET_MODEL_KEY]: "Kaminet MiniMax M3.1",
   "ask-model-free": "Auto, an intelligent model router built by HackerAI",
   "ask-model-free-glm": "Auto, an intelligent model router built by HackerAI",
   "ask-model-free-deepseek-v41":

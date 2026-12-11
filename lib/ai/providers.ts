@@ -3,7 +3,7 @@ import {
   INFERENCE_CYBER_MODEL_KEY,
   INFERENCE_CYBER_MODEL_ID,
 } from "./inference";
-import { kaminet, isKaminetConfigured, KAMINET_MODEL_KEY, KAMINET_MODEL_ID } from "./kaminet";
+import { kaminet, KAMINET_MODEL_KEY, KAMINET_MODEL_ID } from "./kaminet";
 import {
   DEEPSEEK_1017_MODEL_KEY,
   DEEPSEEK_1017_SLUG,

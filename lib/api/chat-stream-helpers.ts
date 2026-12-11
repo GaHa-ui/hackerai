@@ -1,4 +1,5 @@
 import { isInferenceCyberModel } from "@/lib/ai/inference";
+import { isKaminetModel } from "@/lib/ai/kaminet";
 import {
   DEEPSEEK_1017_MODEL_KEY,
   DEEPSEEK_1017_SLUG,
@@ -1264,7 +1265,10 @@ export function buildProviderOptions(
   mode?: ChatMode,
   options: FallbackOptions = {},
 ) {
-  // Direct provider: never send OpenRouter routing, plugins, or user IDs.
+  // Direct providers: never send OpenRouter routing, plugins, or user IDs.
+  if (isKaminetModel(options.requestedModelSlug) || modelName === "model-kaminet-minimax-m31") {
+    return {};
+  }
   if (isInferenceCyberModel(options.requestedModelSlug)) {
     return {
       inference: {
